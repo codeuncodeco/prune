@@ -103,6 +103,32 @@
   var frame = document.querySelector('[data-meadow]');
   if (frame && window.PruneMeadow && window.ImageData) createApp(Meadow).mount(frame);
 
+  // Demo videos: play while on screen, unless motion is reduced or the visitor paused one.
+  // They carry their own controls, so they can always be paused, and work without this.
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window) {
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (entry.isIntersecting && !calm.matches && !video.dataset.paused) {
+          video.preload = 'auto';
+          video.play().catch(function () {});
+        } else if (!entry.isIntersecting && !video.paused) {
+          video.dataset.scrolledAway = '1';
+          video.pause();
+        }
+      });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(document.querySelectorAll('video[data-autoplay]'), function (video) {
+      video.addEventListener('pause', function () {
+        if (video.dataset.scrolledAway) delete video.dataset.scrolledAway;
+        else if (!video.ended) video.dataset.paused = '1';
+      });
+      video.addEventListener('play', function () { delete video.dataset.paused; });
+      watcher.observe(video);
+    });
+  }
+
   // Copy buttons for code blocks. The code itself is plain HTML and selectable without these.
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (spot) {
     var source = document.getElementById(spot.getAttribute('data-copy'));

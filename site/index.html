@@ -69,7 +69,7 @@
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "screenshot": "https://prune.codeuncode.com/img/app-done-1760.jpg",
+        "screenshot": "https://prune.codeuncode.com/media/prune.jpg",
         "publisher": { "@id": "https://prune.codeuncode.com/#org" }
       }
     ]
@@ -100,8 +100,7 @@
   <main id="main" tabindex="-1">
     <section aria-labelledby="hero-title" class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-10 pt-10 sm:px-8 md:grid-cols-[1fr_1.05fr] md:pt-16">
       <div>
-        <p class="text-sm font-semibold uppercase tracking-[0.14em] text-pollen">Free Mac app · Open source</p>
-        <h1 id="hero-title" class="mt-3 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+        <h1 id="hero-title" class="text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
           Make images smaller on your&nbsp;Mac.
         </h1>
         <p class="mt-5 max-w-prose text-lg text-quiet sm:text-xl">
@@ -128,20 +127,26 @@
     </section>
 
     <section aria-labelledby="shot-title" class="mx-auto max-w-6xl px-5 py-8 sm:px-8">
-      <h2 id="shot-title" class="sr-only">Prune after a run</h2>
+      <h2 id="shot-title" class="sr-only">Prune at work</h2>
       <figure>
-        <picture>
-          <source type="image/avif" srcset="/img/app-done-880.avif 880w, /img/app-done-1760.avif 1760w" sizes="(min-width: 1000px) 880px, calc(100vw - 2.5rem)">
-          <source type="image/webp" srcset="/img/app-done-880.webp 880w, /img/app-done-1760.webp 1760w" sizes="(min-width: 1000px) 880px, calc(100vw - 2.5rem)">
-          <img src="/img/app-done-880.jpg" srcset="/img/app-done-880.jpg 880w, /img/app-done-1760.jpg 1760w" sizes="(min-width: 1000px) 880px, calc(100vw - 2.5rem)"
-               width="1760" height="1200" loading="lazy" decoding="async" class="shot mx-auto"
-               alt="The Prune window after a run. The headline reads 77% smaller, 26.7 MB to 6.3 MB, saved to a folder named Meadow walk-min. Below it, eight images are listed, each with its old and new size, for example blossom-path.jpg, 2.9 MB to 656 kB, 77 percent smaller. Format, Quality and Save to controls sit along the bottom.">
-        </picture>
-        <figcaption class="mx-auto mt-4 max-w-prose text-center text-[0.95rem] text-quiet">
-          A real run on eight sample images at the default Balanced quality: 26.7&nbsp;MB down to 6.3&nbsp;MB.
-          The screenshots on this page went through Prune too, from a 327&nbsp;KB PNG to an 83&nbsp;KB AVIF.
-        </figcaption>
-      </figure>
+          <video class="shot mx-auto" width="1760" height="1200" poster="/media/prune.jpg" preload="none" muted loop playsinline controls data-autoplay
+                 aria-label="Video: adding eight images to Prune and pruning them" aria-describedby="prune-caption">
+            <source src="/media/prune-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+            <source src="/media/prune.mp4" type="video/mp4">
+            <a class="link" href="/media/prune.mp4">Download the video</a>
+          </video>
+          <figcaption id="prune-caption" class="mx-auto mt-4 max-w-prose text-center text-[0.95rem] text-quiet">Drop, check, click: eight sample images at the default Balanced quality, 26.7&nbsp;MB down to 6.3&nbsp;MB. The poster frames went through Prune too: this one went from a 245&nbsp;KB PNG to a 114&nbsp;KB JPEG.</figcaption>
+          <details class="mx-auto mt-3 max-w-prose text-[0.95rem] text-quiet">
+            <summary class="mx-auto w-fit cursor-pointer rounded-lg px-3 py-2 font-semibold text-ink hover:bg-surface">What happens in this video</summary>
+            <ol class="mt-2 list-decimal space-y-1 pl-6 marker:text-pollen">
+            <li>The empty Prune window shows a glowing meadow and the words “Drop images here”.</li>
+            <li>Eight images from a folder called Meadow walk are dragged onto the window. The pool brightens and says “Let go”.</li>
+            <li>The list shows 8 images ready, and the line under it says they will be saved to ~/Pictures/Prune.</li>
+            <li>The pointer clicks “Prune 8 images”. Each row fills in with its old and new size as it finishes.</li>
+            <li>The headline reads 77% smaller, 26.7 MB to 6.3 MB, saved to ~/Pictures/Prune/Meadow walk.</li>
+            </ol>
+          </details>
+        </figure>
     </section>
 
     <section id="how" aria-labelledby="how-title" class="section">
@@ -165,13 +170,24 @@
             <p>Pick another format or quality and press <kbd>⌘</kbd><kbd>R</kbd> to <strong class="font-semibold text-ink">Prune again</strong>. It starts over from the originals.</p>
           </li>
         </ol>
-        <picture>
-          <source type="image/avif" srcset="/img/app-ready-880.avif 880w, /img/app-ready-1760.avif 1760w" sizes="(min-width: 1180px) 560px, (min-width: 1024px) 50vw, calc(100vw - 2.5rem)">
-          <source type="image/webp" srcset="/img/app-ready-880.webp 880w, /img/app-ready-1760.webp 1760w" sizes="(min-width: 1180px) 560px, (min-width: 1024px) 50vw, calc(100vw - 2.5rem)">
-          <img src="/img/app-ready-880.jpg" srcset="/img/app-ready-880.jpg 880w, /img/app-ready-1760.jpg 1760w" sizes="(min-width: 1180px) 560px, (min-width: 1024px) 50vw, calc(100vw - 2.5rem)"
-               width="1760" height="1200" loading="lazy" decoding="async" class="shot"
-               alt="The Prune window before a run. The headline reads 8 images ready, will save to ~/Pictures/Prune. Each listed image says Ready, and a bright green button at the bottom right reads Prune 8 images.">
-        </picture>
+        <figure>
+          <video class="shot mx-auto" width="1760" height="1200" poster="/media/compare.jpg" preload="none" muted loop playsinline controls data-autoplay
+                 aria-label="Video: comparing an image before and after in Prune" aria-describedby="compare-caption">
+            <source src="/media/compare-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+            <source src="/media/compare.mp4" type="video/mp4">
+            <a class="link" href="/media/compare.mp4">Download the video</a>
+          </video>
+          <figcaption id="compare-caption" class="mx-auto mt-4 max-w-prose text-center text-[0.95rem] text-quiet">Click any image to compare before and after, then zoom in to check the detail.</figcaption>
+          <details class="mx-auto mt-3 max-w-prose text-[0.95rem] text-quiet">
+            <summary class="mx-auto w-fit cursor-pointer rounded-lg px-3 py-2 font-semibold text-ink hover:bg-surface">What happens in this video</summary>
+            <ol class="mt-2 list-decimal space-y-1 pl-6 marker:text-pollen">
+            <li>After a run, the pointer clicks dawn-pool.jpg in the list.</li>
+            <li>A before-and-after view opens, showing 2.9 MB to 647 kB, 78% smaller.</li>
+            <li>The divider is dragged left and right across the picture to compare the original with the result.</li>
+            <li>“Zoom in” shows the pixels up close, and “Done” goes back to the list.</li>
+            </ol>
+          </details>
+        </figure>
       </div>
     </section>
 
@@ -182,7 +198,27 @@
         removes location and camera details, and leaves your originals alone.
         Format, Quality and Save to sit along the bottom of the window. Everything else is under <strong class="font-semibold text-ink">More</strong> (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd>).
       </p>
-      <div class="table-wrap mt-8" tabindex="0" role="region" aria-labelledby="defaults-caption">
+      <div class="mt-8">
+        <figure>
+          <video class="shot mx-auto !max-w-[1010px]" width="2020" height="1200" poster="/media/tweak.jpg" preload="none" muted loop playsinline controls data-autoplay
+                 aria-label="Video: changing quality and file names in Prune, then pruning again" aria-describedby="tweak-caption">
+            <source src="/media/tweak-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+            <source src="/media/tweak.mp4" type="video/mp4">
+            <a class="link" href="/media/tweak.mp4">Download the video</a>
+          </video>
+          <figcaption id="tweak-caption" class="mx-auto mt-4 max-w-prose text-center text-[0.95rem] text-quiet">Open More, drag Quality, type a name pattern, press ⌘R. Prune starts again from the originals.</figcaption>
+          <details class="mx-auto mt-3 max-w-prose text-[0.95rem] text-quiet">
+            <summary class="mx-auto w-fit cursor-pointer rounded-lg px-3 py-2 font-semibold text-ink hover:bg-surface">What happens in this video</summary>
+            <ol class="mt-2 list-decimal space-y-1 pl-6 marker:text-pollen">
+            <li>After a first run at Balanced quality, the pointer opens More, the side panel.</li>
+            <li>The Quality slider is dragged from 78 down to 55.</li>
+            <li>In File name, walk-{n:03} is typed, and the example below it changes to walk-001.jpg.</li>
+            <li>Command-R runs Prune again from the originals. The total goes from 77% to 86% smaller: 26.7 MB to 3.7 MB.</li>
+            </ol>
+          </details>
+        </figure>
+      </div>
+      <div class="table-wrap mt-10" tabindex="0" role="region" aria-labelledby="defaults-caption">
         <table class="w-full min-w-[34rem] border-collapse text-left">
           <caption id="defaults-caption" class="sr-only">Prune's settings, what each starts as, and what you can change it to</caption>
           <thead>

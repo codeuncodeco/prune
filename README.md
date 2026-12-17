@@ -4,6 +4,8 @@ Make images smaller on your Mac. Drop them in, get small ones back, and watch a 
 
 Everything happens on your computer. Prune has no accounts, no analytics and no network code.
 
+![Eight images are dragged onto Prune's meadow, then "Prune 8 images" is clicked. Each row fills in with its new size, ending at 77% smaller: 26.7 MB to 6.3 MB, saved to ~/Pictures/Prune.](docs/demo/prune.gif)
+
 ## Use it
 
 Drop images or folders on the window or the Dock icon, press ⌘O, or paste with ⌘V. Then click **Prune**. If you'd rather skip that click, turn on "Start pruning right away" under **More**.
@@ -17,7 +19,11 @@ Out of the box, Prune:
 
 Change the format, quality or save location at the bottom of the window. **More** (⌥⌘I) has size, file names, private info and recipes. If you change your mind after a run, **Prune again** (⌘R) starts over from the originals.
 
+![The More panel opens, Quality is dragged from 78 to 55, the file name pattern walk-{n:03} is typed, and ⌘R prunes again: 86% smaller.](docs/demo/tweak.gif)
+
 Click an image to compare before and after. Right-click one to give it its own format or quality.
+
+![dawn-pool.jpg opens in the compare view. The before-and-after divider is dragged left and right, then the view zooms in.](docs/demo/compare.gif)
 
 ### File names
 
@@ -63,6 +69,7 @@ app/.build/release/PruneChecks              # pipeline checks
 PRUNE_RAW=photo.arw app/.build/release/PruneChecks   # also check a RAW file of yours
 app/.build/release/prune-cli --help         # same pipeline, no window
 scripts/rehearse.sh "open /some/folder; idle; shot /tmp/after"   # scripted UI
+scripts/demo.sh                             # re-record the demo GIFs and site videos (needs ffmpeg)
 ```
 
 ## Website

@@ -162,6 +162,7 @@ const csp = [
   `script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net ${[...hashes].join(' ')}`,
   "style-src 'self' 'unsafe-inline'", // the Tailwind Play CDN writes a <style> element at runtime
   "img-src 'self' data:",
+  "media-src 'self'",
   "manifest-src 'self'",
   "base-uri 'none'",
   "form-action 'none'",
@@ -188,5 +189,8 @@ fs.writeFileSync(path.join(site, '_headers'), `# Cloudflare Pages (and Netlify) 
 
 /og/*
   Cache-Control: public, max-age=86400
+
+/media/*
+  Cache-Control: public, max-age=604800
 `);
 console.log(`_headers (${hashes.size} inline script hash${hashes.size === 1 ? '' : 'es'})`);

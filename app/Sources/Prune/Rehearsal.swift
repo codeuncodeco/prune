@@ -31,7 +31,8 @@ enum Rehearsal {
             while model.isRunning { try? await Task.sleep(for: .seconds(0.1)) }
         case "wait": try? await Task.sleep(for: .seconds(Double(value) ?? 1))
         case "format": model.settings.format = OutputFormat(rawValue: value) ?? .same
-        case "quality": model.settings.quality = QualityMode(rawValue: value) ?? .balanced
+        case "quality":
+            if let number = Int(value) { (model.settings.quality, model.settings.customQuality) = (.custom, number) } else { model.settings.quality = QualityMode(rawValue: value) ?? .balanced }
         case "save": model.settings.destination = Destination(rawValue: value) ?? .folder
         case "edge": (model.settings.sizing, model.settings.longestEdge) = (.longestEdge, Int(value) ?? 1000)
         case "name": model.settings.pattern = value
@@ -55,12 +56,17 @@ enum Rehearsal {
                   let image = CGWindowListCreateImage(.null, .optionIncludingWindow, CGWindowID(window.windowNumber), [.boundsIgnoreFraming, .bestResolution])
             else { return print("no window to capture") }
             try? NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: "\(value).png"))
-        default: print("unknown step \(step)")
+        default:
+            if await Stage.shared.perform(step, value) == false { print("unknown step \(step)") }
         }
     }
+
+    /// Pointer, key badges and dragged files drawn over the window during scripted demos.
+    @MainActor static var stage: some View { StageOverlay() }
     #else
     static let isOn = false
     static let reducesMotion = false
     @MainActor static func begin() {}
+    @MainActor static var stage: some View { EmptyView() }
     #endif
 }

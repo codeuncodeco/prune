@@ -9,6 +9,7 @@ struct PruneApp: App {
     var body: some Scene {
         Window("Prune", id: "main") {
             MainView()
+                .overlay { Rehearsal.stage }
                 .environment(model)
                 .preferredColorScheme(.dark)
                 .tint(Theme.leaf)
