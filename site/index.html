@@ -1,0 +1,313 @@
+<!doctype html>
+<html class="no-js [color-scheme:dark]" lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prune: make images smaller on your Mac, privately</title>
+  <meta name="description" content="Prune is a free, open-source Mac app that shrinks JPEG, PNG, WebP, AVIF, HEIC and RAW images on your own computer. Drop in photos or folders, click Prune, done.">
+  <link rel="canonical" href="https://prune.codeuncode.com/">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#2A1521">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prune">
+  <meta property="og:title" content="Prune: make images smaller on your Mac, privately">
+  <meta property="og:description" content="A free, open-source Mac app that shrinks images on your own computer. Drop in photos or folders, click Prune, done.">
+  <meta property="og:url" content="https://prune.codeuncode.com/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://prune.codeuncode.com/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Prune's pixel-art meadow: a glowing chartreuse pool with flowers on a dusky plum background. Text: Prune. Make images smaller on your Mac, privately. Free and open source.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Prune's pixel-art meadow: a glowing chartreuse pool with flowers on a dusky plum background. Text: Prune. Make images smaller on your Mac, privately. Free and open source.">
+  <!-- TODO(needs-you): add <meta name="twitter:site" content="@handle"> if codeuncode has an X account. -->
+
+  <link rel="icon" href="/icons/favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="license" href="https://www.gnu.org/licenses/gpl-3.0.html">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preload" as="image" href="/img/meadow.png">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/site.css">
+  <noscript><link rel="stylesheet" href="/css/fallback.css"></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://prune.codeuncode.com/#website",
+        "name": "Prune",
+        "url": "https://prune.codeuncode.com/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://prune.codeuncode.com/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://prune.codeuncode.com/#org",
+        "name": "codeuncode",
+        "url": "https://codeuncode.com/",
+        "sameAs": ["https://github.com/codeuncodeco"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Prune",
+        "description": "A free, open-source Mac app that makes JPEG, PNG, WebP, AVIF, HEIC and RAW images smaller, entirely on your own computer.",
+        "url": "https://prune.codeuncode.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS 14 or later, Apple Silicon",
+        "softwareVersion": "0.1.0",
+        "downloadUrl": "https://github.com/codeuncodeco/prune/releases/latest",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "screenshot": "https://prune.codeuncode.com/img/app-done-1760.jpg",
+        "publisher": { "@id": "https://prune.codeuncode.com/#org" }
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.47/dist/vue.global.prod.js" integrity="sha384-W2ojk88ZUPvbiuvpgICaVwPJaPCQ75znd7mMIK7bXKpHI77z7qd+ExTAvIcuXJug" crossorigin="anonymous" defer></script>
+  <script src="/js/meadow.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</head>
+<body class="min-h-dvh bg-ground text-ink font-sans antialiased leading-relaxed">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 pt-4 sm:px-8">
+    <a href="/" class="-ml-2 flex min-h-11 items-center gap-3 rounded-lg px-2 text-lg font-bold tracking-tight">
+      <img src="/icons/favicon.svg" width="32" height="32" alt="" class="size-8">
+      Prune
+    </a>
+    <nav aria-label="Main">
+      <ul class="-mr-3 flex flex-wrap items-center text-[0.95rem] font-medium text-quiet">
+        <li><a class="nav-link" href="#how">How it works</a></li>
+        <li><a class="nav-link" href="#download">Download</a></li>
+        <li><a class="nav-link" href="#faq">Questions</a></li>
+        <li><a class="nav-link" href="https://github.com/codeuncodeco/prune">Source</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section aria-labelledby="hero-title" class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-10 pt-10 sm:px-8 md:grid-cols-[1fr_1.05fr] md:pt-16">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.14em] text-pollen">Free Mac app · Open source</p>
+        <h1 id="hero-title" class="mt-3 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+          Make images smaller on your&nbsp;Mac.
+        </h1>
+        <p class="mt-5 max-w-prose text-lg text-quiet sm:text-xl">
+          Prune shrinks JPEG, PNG, WebP, AVIF, HEIC and RAW images right on your computer.
+          Drop in photos or whole folders, click <strong class="font-semibold text-ink">Prune</strong>,
+          and get small files back. No accounts, no uploads, nothing leaves your Mac.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <!-- TODO(needs-you): publish a GitHub release with Prune.zip attached, and make the repository public, or this link leads nowhere. -->
+          <a href="https://github.com/codeuncodeco/prune/releases/latest" class="btn-leaf">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" class="size-5" fill="currentColor"><path d="M10 2.5a.9.9 0 0 1 .9.9v8.4l2.7-2.7a.9.9 0 1 1 1.3 1.3l-4.25 4.25a.9.9 0 0 1-1.3 0L5.1 10.3a.9.9 0 1 1 1.3-1.3l2.7 2.7V3.4a.9.9 0 0 1 .9-.9ZM3.5 15.2a.9.9 0 0 1 .9.9v.5h11.2v-.5a.9.9 0 1 1 1.8 0v1.4a.9.9 0 0 1-.9.9h-13a.9.9 0 0 1-.9-.9v-1.4a.9.9 0 0 1 .9-.9Z"/></svg>
+            Download for Mac
+          </a>
+          <a href="https://github.com/codeuncodeco/prune" class="btn-soft">View the source</a>
+        </div>
+        <p class="mt-4 text-sm text-quiet">Version 0.1.0 · macOS 14 Sonoma or later · Apple Silicon</p>
+      </div>
+
+      <div>
+        <div class="meadow-frame" data-meadow>
+          <img src="/img/meadow.png" width="186" height="140" alt="" class="pixelated block aspect-[4/3] w-full" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="shot-title" class="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+      <h2 id="shot-title" class="sr-only">Prune after a run</h2>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="/img/app-done-880.avif 880w, /img/app-done-1760.avif 1760w" sizes="(min-width: 1000px) 880px, calc(100vw - 2.5rem)">
+          <source type="image/webp" srcset="/img/app-done-880.webp 880w, /img/app-done-1760.webp 1760w" sizes="(min-width: 1000px) 880px, calc(100vw - 2.5rem)">
+          <img src="/img/app-done-880.jpg" srcset="/img/app-done-880.jpg 880w, /img/app-done-1760.jpg 1760w" sizes="(min-width: 1000px) 880px, calc(100vw - 2.5rem)"
+               width="1760" height="1200" loading="lazy" decoding="async" class="shot mx-auto"
+               alt="The Prune window after a run. The headline reads 77% smaller, 26.7 MB to 6.3 MB, saved to a folder named Meadow walk-min. Below it, eight images are listed, each with its old and new size, for example blossom-path.jpg, 2.9 MB to 656 kB, 77 percent smaller. Format, Quality and Save to controls sit along the bottom.">
+        </picture>
+        <figcaption class="mx-auto mt-4 max-w-prose text-center text-[0.95rem] text-quiet">
+          A real run on eight sample images at the default Balanced quality: 26.7&nbsp;MB down to 6.3&nbsp;MB.
+          The screenshots on this page went through Prune too, from a 327&nbsp;KB PNG to an 83&nbsp;KB AVIF.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="how" aria-labelledby="how-title" class="section">
+      <h2 id="how-title" class="section-title">How it works</h2>
+      <div class="mt-8 grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <ol class="steps">
+          <li>
+            <h3>Add images</h3>
+            <p>Drop images or folders on the window or the Dock icon, press <kbd>⌘</kbd><kbd>O</kbd>, or paste with <kbd>⌘</kbd><kbd>V</kbd>. Folders keep their structure.</p>
+          </li>
+          <li>
+            <h3>Check where they'll go</h3>
+            <p>Nothing happens yet. The window tells you where the small files will be saved, <code>~/Pictures/Prune</code> unless you pick somewhere else.</p>
+          </li>
+          <li>
+            <h3>Click Prune</h3>
+            <p>Each image shows its old and new size. Click one to compare before and after, or open the folder straight from the window.</p>
+          </li>
+          <li>
+            <h3>Change your mind</h3>
+            <p>Pick another format or quality and press <kbd>⌘</kbd><kbd>R</kbd> to <strong class="font-semibold text-ink">Prune again</strong>. It starts over from the originals.</p>
+          </li>
+        </ol>
+        <picture>
+          <source type="image/avif" srcset="/img/app-ready-880.avif 880w, /img/app-ready-1760.avif 1760w" sizes="(min-width: 1180px) 560px, (min-width: 1024px) 50vw, calc(100vw - 2.5rem)">
+          <source type="image/webp" srcset="/img/app-ready-880.webp 880w, /img/app-ready-1760.webp 1760w" sizes="(min-width: 1180px) 560px, (min-width: 1024px) 50vw, calc(100vw - 2.5rem)">
+          <img src="/img/app-ready-880.jpg" srcset="/img/app-ready-880.jpg 880w, /img/app-ready-1760.jpg 1760w" sizes="(min-width: 1180px) 560px, (min-width: 1024px) 50vw, calc(100vw - 2.5rem)"
+               width="1760" height="1200" loading="lazy" decoding="async" class="shot"
+               alt="The Prune window before a run. The headline reads 8 images ready, will save to ~/Pictures/Prune. Each listed image says Ready, and a bright green button at the bottom right reads Prune 8 images.">
+        </picture>
+      </div>
+    </section>
+
+    <section id="defaults" aria-labelledby="defaults-title" class="section">
+      <h2 id="defaults-title" class="section-title">It assumes a lot. Change any of it.</h2>
+      <p class="mt-4 max-w-prose text-lg text-quiet">
+        Out of the box, Prune keeps each image's format, saves copies to <code>~/Pictures/Prune</code>,
+        removes location and camera details, and leaves your originals alone.
+        Format, Quality and Save to sit along the bottom of the window. Everything else is under <strong class="font-semibold text-ink">More</strong> (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd>).
+      </p>
+      <div class="table-wrap mt-8" tabindex="0" role="region" aria-labelledby="defaults-caption">
+        <table class="w-full min-w-[34rem] border-collapse text-left">
+          <caption id="defaults-caption" class="sr-only">Prune's settings, what each starts as, and what you can change it to</caption>
+          <thead>
+            <tr><th scope="col">Setting</th><th scope="col">Starts as</th><th scope="col">You can pick</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Format</th><td>Same as the original</td><td>JPEG, PNG, WebP, AVIF or HEIC</td></tr>
+            <tr><th scope="row">Quality</th><td>Balanced</td><td>Lossless, Small, or any number from 0 to 100</td></tr>
+            <tr><th scope="row">Save to</th><td><code>~/Pictures/Prune</code></td><td>Any folder, next to the original, or replace the original (it goes to the Trash)</td></tr>
+            <tr><th scope="row">File name</th><td><code>{name}</code></td><td>Patterns such as <code>trip-{n:03}</code> or <code>{name}-{w}x{h}</code>, with a live preview</td></tr>
+            <tr><th scope="row">Size</th><td>Unchanged</td><td>Longest edge in pixels, or a percentage. It never enlarges.</td></tr>
+            <tr><th scope="row">Private info</th><td>Location and camera details removed</td><td>Keep everything</td></tr>
+            <tr><th scope="row">Name already taken</th><td>Keep both</td><td>Replace, or skip</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 max-w-prose text-quiet">
+        Save a set of choices as a recipe, such as "Blog: WebP, 1600&nbsp;px", and switch with one click.
+        Right-click a single image to give it its own format or quality.
+      </p>
+    </section>
+
+    <section id="promises" aria-labelledby="promises-title" class="section">
+      <h2 id="promises-title" class="section-title">Promises it keeps</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        <li class="card"><h3>Your images stay on your Mac</h3><p>Prune has no accounts, no analytics and no network code. It works the same with Wi-Fi off.</p></li>
+        <li class="card"><h3>Originals are left alone</h3><p>Prune writes new files and never edits the old ones. Even with "Replace the original" on, camera RAW files are always kept and the result is saved next to them.</p></li>
+        <li class="card"><h3>Never bigger</h3><p>A result is never larger than the original, unless you asked for a different format. If compressing doesn't help, you get an exact copy marked "Already lean".</p></li>
+        <li class="card"><h3>No needless quality loss</h3><p>JPEGs already at or below your chosen quality are repacked without changing a single pixel.</p></li>
+      </ul>
+    </section>
+
+    <section id="formats" aria-labelledby="formats-title" class="section">
+      <h2 id="formats-title" class="section-title">Formats</h2>
+      <dl class="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2">
+        <div><dt>Reads</dt><dd>JPEG, PNG, WebP, AVIF, HEIC, GIF, TIFF, BMP, PSD and camera RAW files, such as Sony .ARW.</dd></div>
+        <div><dt>Writes</dt><dd>JPEG with mozjpeg, PNG with libimagequant and oxipng, WebP with libwebp, AVIF with ravif, and HEIC with macOS.</dd></div>
+        <div><dt>RAW, TIFF, BMP and PSD</dt><dd>Become JPEG for photos, or PNG for flat art and transparency, unless you choose a format.</dd></div>
+        <div><dt>Animations and multi-page files</dt><dd>Copied as they are, never flattened. HDR photos come out in standard range, with a badge to tell you.</dd></div>
+      </dl>
+      <p class="mt-8 max-w-prose text-quiet">
+        One real example: on an M1 Mac, twelve 6000&nbsp;×&nbsp;4000 Sony RAW photos became JPEGs at Balanced quality,
+        588&nbsp;MB down to 3.3&nbsp;MB, in 15 seconds.
+      </p>
+    </section>
+
+    <section id="download" aria-labelledby="download-title" class="section">
+      <h2 id="download-title" class="section-title">Download</h2>
+      <div class="mt-8 grid gap-10 lg:grid-cols-2">
+        <div>
+          <p class="max-w-prose text-lg text-quiet">Prune 0.1.0 needs a Mac with Apple Silicon (M1 or later) and macOS 14 Sonoma or later. It's about 5&nbsp;MB.</p>
+          <a href="https://github.com/codeuncodeco/prune/releases/latest" class="btn-leaf mt-6">Download Prune for Mac</a>
+          <h3 class="mt-10 text-xl font-bold">First launch</h3>
+          <p class="mt-2 max-w-prose text-quiet">Prune isn't notarised by Apple yet, so macOS asks before opening it the first time.</p>
+          <ol class="mt-4 list-decimal space-y-2 pl-6 text-quiet marker:text-pollen">
+            <li>Unzip the download and drag <strong class="font-semibold text-ink">Prune</strong> into Applications.</li>
+            <li>Open Prune. When macOS says it can't check the app, click <strong class="font-semibold text-ink">Done</strong>.</li>
+            <li>Open <strong class="font-semibold text-ink">System Settings → Privacy &amp; Security</strong>, scroll down and click <strong class="font-semibold text-ink">Open Anyway</strong> next to the Prune message.</li>
+          </ol>
+          <p class="mt-3 max-w-prose text-[0.95rem] text-quiet">On macOS 14 you can instead Control-click Prune in Applications and choose <strong class="font-semibold text-ink">Open</strong>.</p>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold">Or build it yourself</h3>
+          <p class="mt-2 max-w-prose text-quiet">
+            You need <a class="link" href="https://rustup.rs">Rust</a> 1.88 or later and Apple's Command Line Tools
+            (<code>xcode-select --install</code>). Full Xcode isn't needed.
+          </p>
+          <div class="code-block mt-4">
+            <pre id="build-steps" tabindex="0" role="region" aria-label="Build commands"><code>git clone https://github.com/codeuncodeco/prune.git
+cd prune
+scripts/build.sh</code></pre>
+            <div data-copy="build-steps" data-what="build commands"></div>
+          </div>
+          <p class="mt-3 text-[0.95rem] text-quiet">This makes <code>dist/Prune.app</code>. The same pipeline also runs in Terminal as <code>prune-cli</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title" class="section">
+      <h2 id="faq-title" class="section-title">Questions</h2>
+      <div class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
+        <div class="qa">
+          <h3>Does Prune upload my images anywhere?</h3>
+          <p>No. Every image is read, compressed and saved on your Mac. Prune contains no network code at all, so there is nothing to upload with.</p>
+        </div>
+        <div class="qa">
+          <h3>Is it really free?</h3>
+          <p>Yes. Prune is free software under the <a class="link" href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL, version 3 or later</a>. You can read, change and share the <a class="link" href="https://github.com/codeuncodeco/prune">source code</a>.</p>
+        </div>
+        <div class="qa">
+          <h3>Will it run on my Mac?</h3>
+          <p>It needs Apple Silicon (M1 or later) and macOS 14 Sonoma or later. Intel Macs aren't supported yet.</p>
+        </div>
+        <div class="qa">
+          <h3>What happens to my RAW photos?</h3>
+          <p>They're developed at full resolution and saved as JPEG, or PNG if you prefer. The RAW file is always kept, even when "Replace the original" is on.</p>
+        </div>
+        <div class="qa">
+          <h3>Can I undo?</h3>
+          <p>Prune doesn't change your originals, so there's nothing to undo. If you chose "Replace the original", the originals are in the Trash, and Finder's <strong class="font-semibold text-ink">Put Back</strong> returns them.</p>
+        </div>
+        <div class="qa">
+          <h3>Why does macOS warn me when I open it?</h3>
+          <p>Prune isn't signed with an Apple Developer ID or notarised yet, so macOS can't vouch for it. The <a class="link" href="#download">first launch steps</a> get you past the warning, or you can build it from source.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-16 border-t border-line/70">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-[0.95rem] text-quiet sm:px-8 md:flex-row md:items-start md:justify-between">
+      <p class="max-w-prose">
+        Prune is free software, licensed under the <a class="link" href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3 or later</a>.
+        Made by <a class="link" href="https://codeuncode.com/">codeuncode</a>.
+      </p>
+      <nav aria-label="Footer">
+        <ul class="-ml-2 flex flex-wrap gap-x-2">
+          <li><a class="nav-link" href="https://github.com/codeuncodeco/prune">Source code</a></li>
+          <li><a class="nav-link" href="/privacy/">Privacy</a></li>
+          <li><a class="nav-link" href="/sitemap/">Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

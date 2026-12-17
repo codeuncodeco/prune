@@ -1,0 +1,39 @@
+/* Theme for sitemap.xml when a person opens it. Crawlers ignore this file.
+   Colours from js/tailwind-config.js. */
+:root {
+  color-scheme: dark;
+  --bg: #2A1521; --fg: #FFF3EA; --muted: #DDBCC6; --line: #68445A; --accent: #CFE534;
+  display: block;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:root::before {
+  content: "Prune · Sitemap";
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+:root::after {
+  content: "This file lists the pages of prune.codeuncode.com for search engines. For a version made for people, with links, go to prune.codeuncode.com/sitemap/";
+  display: block;
+  margin-top: 2rem;
+  color: var(--muted);
+}
+url, sitemap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+url:first-of-type, sitemap:first-of-type { margin-top: 1.5rem; border-top: 1px solid var(--line); }
+url > *, sitemap > * { display: none; }
+url > loc, sitemap > loc { display: block; overflow-wrap: anywhere; color: var(--accent); }
+url > lastmod, sitemap > lastmod { display: block; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+url > lastmod::before, sitemap > lastmod::before { content: "Updated "; }

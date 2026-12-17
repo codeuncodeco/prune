@@ -1,0 +1,7 @@
+# Prune's website. Everything here is public.
+# TODO(needs-you): decide which AI crawlers may read the site and whether its text may be
+# used for AI training. Nothing AI-specific is set yet, so every crawler is allowed.
+User-agent: *
+Allow: /
+
+Sitemap: https://prune.codeuncode.com/sitemap.xml
