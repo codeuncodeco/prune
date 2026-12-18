@@ -8,9 +8,10 @@ body {
   color: #FFF3EA;
   font: 1.0625rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
-header, main > section, footer > div { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+header, main > section, footer > div, .hero-text, .download-text { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+main > section.hero, main > section#download { max-width: none; padding-inline: 0; }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; padding-top: 1rem; }
-header > a { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; font-weight: 700; font-size: 1.125rem; }
+header > a.brand { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; font-weight: 700; font-size: 1.125rem; }
 ul { padding-left: 1.5rem; }
 nav ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
 a { color: #CFE534; text-underline-offset: 0.2em; }
@@ -26,31 +27,39 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.25rem); line-height: 1.2; }
 h3 { font-size: 1.2rem; margin: 0; }
 p, dd, li, td { color: #DDBCC6; }
 p { max-width: 68ch; }
-strong, th, dt, h1, h2, h3 { color: #FFF3EA; }
+strong, th, dt, h1, h2, h3, summary { color: #FFF3EA; }
 img, picture { max-width: 100%; height: auto; }
-.pixelated { image-rendering: pixelated; width: 100%; height: auto; }
-.meadow-frame, .shot, .card, .table-wrap, .code-block { border: 1px solid #68445A; border-radius: 0.9rem; background: #3A2030; overflow: hidden; }
-.shot { display: block; margin-inline: auto; }
+/* Phone-only bits need Tailwind's breakpoints to place them, so without it they stay out of the way. */
+.tabbar, .small-only, .settings-head { display: none; }
+.hero-meadow { height: min(60vw, 26rem); }
+.strip-meadow { height: 150px; }
+.meadow-art { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent); }
+.strip-meadow .meadow-art { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
+.shot { display: block; margin-inline: auto; width: 100%; max-width: 880px; height: auto; border-radius: 0.75rem; background: #3A2030; }
+.code-block { border-radius: 0.75rem; background: #3A2030; overflow: hidden; }
+.caption { text-align: center; margin-top: 1rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.promises { list-style: none; padding: 0; display: grid; gap: 2rem; }
+.promises svg { width: 28px; height: 28px; }
+.settings > div { border-top: 1px solid #68445A; padding-block: 1rem; }
+.settings dd { margin: 0.2rem 0 0; }
+.settings dd:first-of-type { color: #CFE534; font-weight: 600; }
+.faq details { border-top: 1px solid #68445A; padding-block: 0.75rem; }
+.faq summary { font-weight: 700; font-size: 1.1rem; cursor: pointer; min-height: 2.75rem; }
+.grass { height: 18px; background: linear-gradient(#2A1521 66%, #55701F 66%); }
 .btn-leaf, .btn-soft { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding-inline: 1.5rem; border-radius: 0.75rem; font-weight: 600; text-decoration: none; }
 .btn-leaf { background: #CFE534; color: #222B08; }
 .btn-leaf svg { width: 1.25rem; height: 1.25rem; }
 .btn-soft { background: #3A2030; color: #FFF3EA; border: 1px solid #68445A; }
-.card { padding: 1.5rem; list-style: none; margin-bottom: 1rem; }
-#promises ul { padding: 0; }
 .steps { padding-left: 1.5rem; }
 .steps > li + li { margin-top: 1.5rem; }
-.table-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 34rem; }
-th, td { text-align: left; vertical-align: top; padding: 0.85rem 1.25rem; border-bottom: 1px solid #68445A; }
-thead th { color: #F5BE5A; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
 code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; background: #3A2030; color: #FFF3EA; border-radius: 0.35rem; padding: 0.1em 0.35em; }
 kbd { border: 1px solid #68445A; font-family: inherit; }
 pre { margin: 0; padding: 1.25rem; overflow-x: auto; line-height: 1.75; }
 pre code { background: none; padding: 0; }
 dd { margin: 0.25rem 0 1.25rem; }
 dt { font-weight: 700; font-size: 1.1rem; }
-footer { margin-top: 4rem; border-top: 1px solid #68445A; padding-block: 2rem; }
+footer { margin-top: 4rem; padding-bottom: 2rem; }
 @media (min-width: 48rem) {
-  #promises ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .card { margin: 0; }
+  .promises { grid-template-columns: 1fr 1fr; }
 }

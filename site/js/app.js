@@ -1,5 +1,5 @@
-// Small Vue islands on top of a page that already works without them:
-// the living meadow (with a pause button) and copy buttons for code.
+// Small Vue islands on top of a page that already works without them: the living meadow
+// (with a pause button), copy buttons for code, the tab bar's current section, and sharing.
 (function () {
   'use strict';
   if (!window.Vue) return;
@@ -13,11 +13,13 @@
   }
 
   // The meadow: the same renderer as the app, one meadow pixel per 3 CSS pixels, 12 frames a second.
+  // A wrapper marked data-meadow="still" gets one frame, redrawn on resize, and no animation.
   var Meadow = {
-    setup: function () {
+    props: ['still'],
+    setup: function (props) {
       var canvas = ref(null);
       var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-      var playing = ref(!calm.matches);
+      var playing = ref(!calm.matches && !props.still);
       var state = { time: 0, growth: 0.45, hover: 0, bloom: 5 };
       var hoverTarget = 0, width = 0, height = 0, context = null, timer = null, onScreen = true;
       var resizer = null, watcher = null;
@@ -47,6 +49,7 @@
         sync();
       }
       function calmChanged() {
+        if (props.still) return;
         playing.value = !calm.matches;
         sync();
       }
@@ -76,14 +79,16 @@
       });
 
       return function () {
-        return h('div', { class: 'relative' }, [
-          h('canvas', {
-            ref: canvas,
-            'aria-hidden': 'true',
-            class: 'pixelated block aspect-[4/3] w-full',
-            onPointerenter: function () { hoverTarget = 0.8; },
-            onPointerleave: function () { hoverTarget = 0; }
-          }),
+        var art = h('canvas', {
+          ref: canvas,
+          'aria-hidden': 'true',
+          class: 'meadow-art',
+          onPointerenter: function () { hoverTarget = 0.8; },
+          onPointerleave: function () { hoverTarget = 0; }
+        });
+        if (props.still) return art;
+        return h('div', { class: 'relative h-full' }, [
+          art,
           h('button', {
             type: 'button',
             class: 'absolute bottom-3 right-3 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-line bg-ground/85 px-3 text-sm font-semibold text-ink hover:bg-raised',
@@ -100,8 +105,51 @@
     }
   };
 
-  var frame = document.querySelector('[data-meadow]');
-  if (frame && window.PruneMeadow && window.ImageData) createApp(Meadow).mount(frame);
+  if (window.PruneMeadow && window.ImageData) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-meadow]'), function (spot) {
+      createApp(Meadow, { still: spot.getAttribute('data-meadow') === 'still' }).mount(spot);
+    });
+  }
+
+  // Tab bar: mark the tab for the section being read. Sections name their tab with data-tab.
+  var tabs = document.querySelectorAll('[data-tab-link]');
+  var parts = document.querySelectorAll('[data-tab]');
+  if (tabs.length && parts.length) {
+    var current = null, queued = false;
+    var mark = function () {
+      queued = false;
+      var line = window.innerHeight * 0.4, found = parts[0].getAttribute('data-tab');
+      Array.prototype.forEach.call(parts, function (part) {
+        if (part.getBoundingClientRect().top <= line) found = part.getAttribute('data-tab');
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) found = parts[parts.length - 1].getAttribute('data-tab');
+      if (found === current) return;
+      current = found;
+      Array.prototype.forEach.call(tabs, function (tab) {
+        if (tab.getAttribute('data-tab-link') === found) tab.setAttribute('aria-current', 'location');
+        else tab.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  }
+
+  // On phones, offer to send the page on to a Mac (AirDrop, Messages, Mail…), where Prune can be installed.
+  var shareSpot = document.querySelector('[data-share]');
+  if (shareSpot && navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+    createApp({
+      setup: function () {
+        function share() {
+          navigator.share({ title: 'Prune', text: 'Prune, a free Mac app that makes images smaller', url: 'https://prune.codeuncode.com/#download' })
+            .catch(function () {});
+        }
+        return function () {
+          return h('button', { type: 'button', class: 'btn-soft', onClick: share }, 'Send to my Mac');
+        };
+      }
+    }).mount(shareSpot);
+  }
 
   // Demo videos: play while on screen, unless motion is reduced or the visitor paused one.
   // They carry their own controls, so they can always be paused, and work without this.

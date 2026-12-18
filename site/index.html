@@ -31,7 +31,8 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="license" href="https://www.gnu.org/licenses/gpl-3.0.html">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-  <link rel="preload" as="image" href="/img/meadow.png">
+  <link rel="preload" as="image" href="/img/meadow-wide.png" media="(min-width: 1280px)">
+  <link rel="preload" as="image" href="/img/meadow-narrow.png" media="(max-width: 1279.98px)">
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="/js/tailwind-config.js"></script>
@@ -79,15 +80,15 @@
   <script src="/js/meadow.js" defer></script>
   <script src="/js/app.js" defer></script>
 </head>
-<body class="min-h-dvh bg-ground text-ink font-sans antialiased leading-relaxed">
+<body class="min-h-dvh bg-ground text-ink font-sans antialiased leading-relaxed has-tabbar">
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  <header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 pt-4 sm:px-8">
-    <a href="/" class="-ml-2 flex min-h-11 items-center gap-3 rounded-lg px-2 text-lg font-bold tracking-tight">
+  <header class="site-header">
+    <a href="/" class="brand">
       <img src="/icons/favicon.svg" width="32" height="32" alt="" class="size-8">
       Prune
     </a>
-    <nav aria-label="Main">
+    <nav aria-label="Main" class="hidden md:block">
       <ul class="-mr-3 flex flex-wrap items-center text-[0.95rem] font-medium text-quiet">
         <li><a class="nav-link" href="#how">How it works</a></li>
         <li><a class="nav-link" href="#download">Download</a></li>
@@ -95,62 +96,73 @@
         <li><a class="nav-link" href="https://github.com/codeuncodeco/prune">Source</a></li>
       </ul>
     </nav>
+    <a class="nav-link small-only -mr-3 text-[0.95rem] font-medium text-quiet md:hidden" href="https://github.com/codeuncodeco/prune">Source</a>
   </header>
 
   <main id="main" tabindex="-1">
-    <section aria-labelledby="hero-title" class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-10 pt-10 sm:px-8 md:grid-cols-[1fr_1.05fr] md:pt-16">
-      <div>
+    <section id="top" data-tab="top" aria-labelledby="hero-title" class="hero">
+      <div class="hero-meadow" data-meadow>
+        <picture>
+          <source media="(min-width: 1280px)" srcset="/img/meadow-wide.png" width="256" height="203">
+          <img src="/img/meadow-narrow.png" width="130" height="94" alt="" class="meadow-art" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="hero-text">
         <h1 id="hero-title" class="text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
           Make images smaller on your&nbsp;Mac.
         </h1>
-        <p class="mt-5 max-w-prose text-lg text-quiet sm:text-xl">
+        <p class="mt-5 text-lg text-quiet sm:text-xl">
           Prune shrinks JPEG, PNG, WebP, AVIF, HEIC and RAW images right on your computer.
           Drop in photos or whole folders, click <strong class="font-semibold text-ink">Prune</strong>,
           and get small files back. No accounts, no uploads, nothing leaves your Mac.
         </p>
-        <div class="mt-8 flex flex-wrap items-center gap-3">
+        <div class="cta">
           <a href="https://github.com/codeuncodeco/prune/releases/latest/download/Prune.zip" class="btn-leaf">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" class="size-5" fill="currentColor"><path d="M10 2.5a.9.9 0 0 1 .9.9v8.4l2.7-2.7a.9.9 0 1 1 1.3 1.3l-4.25 4.25a.9.9 0 0 1-1.3 0L5.1 10.3a.9.9 0 1 1 1.3-1.3l2.7 2.7V3.4a.9.9 0 0 1 .9-.9ZM3.5 15.2a.9.9 0 0 1 .9.9v.5h11.2v-.5a.9.9 0 1 1 1.8 0v1.4a.9.9 0 0 1-.9.9h-13a.9.9 0 0 1-.9-.9v-1.4a.9.9 0 0 1 .9-.9Z"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" class="size-6"><path d="M5 0h2v1h-2zM5 1h2v1h-2zM5 2h2v1h-2zM5 3h2v1h-2zM2 4h8v1h-8zM3 5h6v1h-6zM4 6h4v1h-4zM5 7h2v1h-2zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM0 11h12v1h-12z"/></svg>
             Download for Mac
           </a>
           <a href="https://github.com/codeuncodeco/prune" class="btn-soft">View the source</a>
         </div>
         <p class="mt-4 text-sm text-quiet">Version 0.1.0 · macOS 14 Sonoma or later · Apple Silicon</p>
       </div>
-
-      <div>
-        <div class="meadow-frame" data-meadow>
-          <img src="/img/meadow.png" width="186" height="140" alt="" class="pixelated block aspect-[4/3] w-full" fetchpriority="high" decoding="async">
-        </div>
-      </div>
     </section>
 
-    <section aria-labelledby="shot-title" class="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+    <section data-tab="top" aria-labelledby="shot-title" class="section !pt-4">
       <h2 id="shot-title" class="sr-only">Prune at work</h2>
       <figure>
-          <video class="shot mx-auto" width="1760" height="1200" poster="/media/prune.jpg" preload="none" muted loop playsinline controls data-autoplay
-                 aria-label="Video: adding eight images to Prune and pruning them" aria-describedby="prune-caption">
-            <source src="/media/prune-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-            <source src="/media/prune.mp4" type="video/mp4">
-            <a class="link" href="/media/prune.mp4">Download the video</a>
-          </video>
-          <figcaption id="prune-caption" class="mx-auto mt-4 max-w-prose text-center text-[0.95rem] text-quiet">Drop, check, click: eight sample images at the default Balanced quality, 26.7&nbsp;MB down to 6.3&nbsp;MB. The poster frames went through Prune too: this one went from a 245&nbsp;KB PNG to a 114&nbsp;KB JPEG.</figcaption>
-          <details class="mx-auto mt-3 max-w-prose text-[0.95rem] text-quiet">
-            <summary class="mx-auto w-fit cursor-pointer rounded-lg px-3 py-2 font-semibold text-ink hover:bg-surface">What happens in this video</summary>
-            <ol class="mt-2 list-decimal space-y-1 pl-6 marker:text-pollen">
+        <video class="shot" width="1760" height="1200" poster="/media/prune.jpg" preload="none" muted loop playsinline controls data-autoplay
+               aria-label="Video: adding eight images to Prune and pruning them" aria-describedby="prune-caption">
+          <source src="/media/prune-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+          <source src="/media/prune.mp4" type="video/mp4">
+          <a class="link" href="/media/prune.mp4">Download the video</a>
+        </video>
+        <figcaption id="prune-caption" class="caption">Drop, check, click: eight sample images at the default Balanced quality, 26.7&nbsp;MB down to 6.3&nbsp;MB. The poster frames went through Prune too: this one went from a 245&nbsp;KB PNG to a 114&nbsp;KB JPEG.</figcaption>
+        <details class="transcript">
+          <summary>What happens in this video</summary>
+          <ol>
             <li>The empty Prune window shows a glowing meadow and the words “Drop images here”.</li>
             <li>Eight images from a folder called Meadow walk are dragged onto the window. The pool brightens and says “Let go”.</li>
             <li>The list shows 8 images ready, and the line under it says they will be saved to ~/Pictures/Prune.</li>
             <li>The pointer clicks “Prune 8 images”. Each row fills in with its old and new size as it finishes.</li>
             <li>The headline reads 77% smaller, 26.7 MB to 6.3 MB, saved to ~/Pictures/Prune/Meadow walk.</li>
-            </ol>
-          </details>
-        </figure>
+          </ol>
+        </details>
+      </figure>
     </section>
 
-    <section id="how" aria-labelledby="how-title" class="section">
+    <section id="promises" data-tab="top" aria-labelledby="promises-title" class="section">
+      <h2 id="promises-title" class="section-title">Promises it keeps</h2>
+      <ul class="promises">
+        <li><svg aria-hidden="true" focusable="false" viewBox="0 0 7 7" shape-rendering="crispEdges" class="size-7"><path fill="#8E2F4F" d="M3 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM0 5h2v1h-2zM5 5h2v1h-2zM0 6h2v1h-2zM5 6h2v1h-2z"/><path fill="#C9537A" d="M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h2v1h-2zM4 2h2v1h-2zM1 4h2v1h-2zM4 4h2v1h-2zM2 5h1v1h-1zM4 5h1v1h-1z"/><path fill="#FFC247" d="M3 3h1v1h-1z"/></svg><h3>Your images stay on your Mac</h3><p>Prune has no accounts, no analytics and no network code. It works the same with Wi-Fi off.</p></li>
+        <li><svg aria-hidden="true" focusable="false" viewBox="0 0 7 7" shape-rendering="crispEdges" class="size-7"><path fill="#B23E5C" d="M3 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM0 5h2v1h-2zM5 5h2v1h-2zM0 6h2v1h-2zM5 6h2v1h-2z"/><path fill="#F08AA0" d="M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h2v1h-2zM4 2h2v1h-2zM1 4h2v1h-2zM4 4h2v1h-2zM2 5h1v1h-1zM4 5h1v1h-1z"/><path fill="#FFC247" d="M3 3h1v1h-1z"/></svg><h3>Originals are left alone</h3><p>Prune writes new files and never edits the old ones. Even with "Replace the original" on, camera RAW files are always kept and the result is saved next to them.</p></li>
+        <li><svg aria-hidden="true" focusable="false" viewBox="0 0 7 7" shape-rendering="crispEdges" class="size-7"><path fill="#7A2C5E" d="M3 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM0 5h2v1h-2zM5 5h2v1h-2zM0 6h2v1h-2zM5 6h2v1h-2z"/><path fill="#B95A9C" d="M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h2v1h-2zM4 2h2v1h-2zM1 4h2v1h-2zM4 4h2v1h-2zM2 5h1v1h-1zM4 5h1v1h-1z"/><path fill="#FFC247" d="M3 3h1v1h-1z"/></svg><h3>Never bigger</h3><p>A result is never larger than the original, unless you asked for a different format. If compressing doesn't help, you get an exact copy marked "Already lean".</p></li>
+        <li><svg aria-hidden="true" focusable="false" viewBox="0 0 7 7" shape-rendering="crispEdges" class="size-7"><path fill="#E9D9C8" d="M3 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM3 4h1v1h-1zM0 5h2v1h-2zM5 5h2v1h-2zM0 6h2v1h-2zM5 6h2v1h-2z"/><path fill="#FFF6E6" d="M0 0h2v1h-2zM5 0h2v1h-2zM0 1h3v1h-3zM4 1h3v1h-3zM1 2h2v1h-2zM4 2h2v1h-2zM1 4h2v1h-2zM4 4h2v1h-2zM2 5h1v1h-1zM4 5h1v1h-1z"/><path fill="#FFC247" d="M3 3h1v1h-1z"/></svg><h3>No needless quality loss</h3><p>JPEGs already at or below your chosen quality are repacked without changing a single pixel.</p></li>
+      </ul>
+    </section>
+
+    <section id="how" data-tab="how" aria-labelledby="how-title" class="section">
       <h2 id="how-title" class="section-title">How it works</h2>
-      <div class="mt-8 grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
+      <div class="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
         <ol class="steps">
           <li>
             <h3>Add images</h3>
@@ -170,109 +182,101 @@
           </li>
         </ol>
         <figure>
-          <video class="shot mx-auto" width="1760" height="1200" poster="/media/compare.jpg" preload="none" muted loop playsinline controls data-autoplay
+          <video class="shot" width="1760" height="1200" poster="/media/compare.jpg" preload="none" muted loop playsinline controls data-autoplay
                  aria-label="Video: comparing an image before and after in Prune" aria-describedby="compare-caption">
             <source src="/media/compare-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
             <source src="/media/compare.mp4" type="video/mp4">
             <a class="link" href="/media/compare.mp4">Download the video</a>
           </video>
-          <figcaption id="compare-caption" class="mx-auto mt-4 max-w-prose text-center text-[0.95rem] text-quiet">Click any image to compare before and after, then zoom in to check the detail.</figcaption>
-          <details class="mx-auto mt-3 max-w-prose text-[0.95rem] text-quiet">
-            <summary class="mx-auto w-fit cursor-pointer rounded-lg px-3 py-2 font-semibold text-ink hover:bg-surface">What happens in this video</summary>
-            <ol class="mt-2 list-decimal space-y-1 pl-6 marker:text-pollen">
-            <li>After a run, the pointer clicks dawn-pool.jpg in the list.</li>
-            <li>A before-and-after view opens, showing 2.9 MB to 647 kB, 78% smaller.</li>
-            <li>The divider is dragged left and right across the picture to compare the original with the result.</li>
-            <li>“Zoom in” shows the pixels up close, and “Done” goes back to the list.</li>
+          <figcaption id="compare-caption" class="caption">Click any image to compare before and after, then zoom in to check the detail.</figcaption>
+          <details class="transcript">
+            <summary>What happens in this video</summary>
+            <ol>
+              <li>After a run, the pointer clicks dawn-pool.jpg in the list.</li>
+              <li>A before-and-after view opens, showing 2.9 MB to 647 kB, 78% smaller.</li>
+              <li>The divider is dragged left and right across the picture to compare the original with the result.</li>
+              <li>“Zoom in” shows the pixels up close, and “Done” goes back to the list.</li>
             </ol>
           </details>
         </figure>
       </div>
     </section>
 
-    <section id="defaults" aria-labelledby="defaults-title" class="section">
+    <section id="defaults" data-tab="defaults" aria-labelledby="defaults-title" class="section">
       <h2 id="defaults-title" class="section-title">It assumes a lot. Change any of it.</h2>
       <p class="mt-4 max-w-prose text-lg text-quiet">
         Out of the box, Prune keeps each image's format, saves copies to <code>~/Pictures/Prune</code>,
         removes location and camera details, and leaves your originals alone.
         Format, Quality and Save to sit along the bottom of the window. Everything else is under <strong class="font-semibold text-ink">More</strong> (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd>).
       </p>
-      <div class="mt-8">
-        <figure>
-          <video class="shot mx-auto !max-w-[1010px]" width="2020" height="1200" poster="/media/tweak.jpg" preload="none" muted loop playsinline controls data-autoplay
-                 aria-label="Video: changing quality and file names in Prune, then pruning again" aria-describedby="tweak-caption">
-            <source src="/media/tweak-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-            <source src="/media/tweak.mp4" type="video/mp4">
-            <a class="link" href="/media/tweak.mp4">Download the video</a>
-          </video>
-          <figcaption id="tweak-caption" class="mx-auto mt-4 max-w-prose text-center text-[0.95rem] text-quiet">Open More, drag Quality, type a name pattern, press ⌘R. Prune starts again from the originals.</figcaption>
-          <details class="mx-auto mt-3 max-w-prose text-[0.95rem] text-quiet">
-            <summary class="mx-auto w-fit cursor-pointer rounded-lg px-3 py-2 font-semibold text-ink hover:bg-surface">What happens in this video</summary>
-            <ol class="mt-2 list-decimal space-y-1 pl-6 marker:text-pollen">
+      <figure class="mt-10">
+        <video class="shot !max-w-[1010px]" width="2020" height="1200" poster="/media/tweak.jpg" preload="none" muted loop playsinline controls data-autoplay
+               aria-label="Video: changing quality and file names in Prune, then pruning again" aria-describedby="tweak-caption">
+          <source src="/media/tweak-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+          <source src="/media/tweak.mp4" type="video/mp4">
+          <a class="link" href="/media/tweak.mp4">Download the video</a>
+        </video>
+        <figcaption id="tweak-caption" class="caption">Open More, drag Quality, type a name pattern, press ⌘R. Prune starts again from the originals.</figcaption>
+        <details class="transcript">
+          <summary>What happens in this video</summary>
+          <ol>
             <li>After a first run at Balanced quality, the pointer opens More, the side panel.</li>
             <li>The Quality slider is dragged from 78 down to 55.</li>
             <li>In File name, walk-{n:03} is typed, and the example below it changes to walk-001.jpg.</li>
             <li>Command-R runs Prune again from the originals. The total goes from 77% to 86% smaller: 26.7 MB to 3.7 MB.</li>
-            </ol>
-          </details>
-        </figure>
-      </div>
-      <div class="table-wrap mt-10" tabindex="0" role="region" aria-labelledby="defaults-caption">
-        <table class="w-full min-w-[34rem] border-collapse text-left">
-          <caption id="defaults-caption" class="sr-only">Prune's settings, what each starts as, and what you can change it to</caption>
-          <thead>
-            <tr><th scope="col">Setting</th><th scope="col">Starts as</th><th scope="col">You can pick</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Format</th><td>Same as the original</td><td>JPEG, PNG, WebP, AVIF or HEIC</td></tr>
-            <tr><th scope="row">Quality</th><td>Balanced</td><td>Lossless, Small, or any number from 0 to 100</td></tr>
-            <tr><th scope="row">Save to</th><td><code>~/Pictures/Prune</code></td><td>Any folder, next to the original, or replace the original (it goes to the Trash)</td></tr>
-            <tr><th scope="row">File name</th><td><code>{name}</code></td><td>Patterns such as <code>trip-{n:03}</code> or <code>{name}-{w}x{h}</code>, with a live preview</td></tr>
-            <tr><th scope="row">Size</th><td>Unchanged</td><td>Longest edge in pixels, or a percentage. It never enlarges.</td></tr>
-            <tr><th scope="row">Private info</th><td>Location and camera details removed</td><td>Keep everything</td></tr>
-            <tr><th scope="row">Name already taken</th><td>Keep both</td><td>Replace, or skip</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="mt-6 max-w-prose text-quiet">
+          </ol>
+        </details>
+      </figure>
+      <div class="settings-head" aria-hidden="true"><span>Setting</span><span>Starts as</span><span>Or pick</span></div>
+      <dl class="settings">
+        <div><dt>Format</dt><dd><span class="sr-only">Starts as </span>Same as the original</dd><dd>Or JPEG, PNG, WebP, AVIF or HEIC</dd></div>
+        <div><dt>Quality</dt><dd><span class="sr-only">Starts as </span>Balanced</dd><dd>Or Lossless, Small, or any number from 0 to 100</dd></div>
+        <div><dt>Save to</dt><dd><span class="sr-only">Starts as </span><code>~/Pictures/Prune</code></dd><dd>Or any folder, next to the original, or in place of it (the original goes to the Trash)</dd></div>
+        <div><dt>File name</dt><dd><span class="sr-only">Starts as </span><code>{name}</code></dd><dd>Or a pattern such as <code>trip-{n:03}</code> or <code>{name}-{w}x{h}</code>, with a live preview</dd></div>
+        <div><dt>Size</dt><dd><span class="sr-only">Starts as </span>Unchanged</dd><dd>Or a longest edge in pixels, or a percentage. It never enlarges.</dd></div>
+        <div><dt>Private info</dt><dd><span class="sr-only">Starts as </span>Location and camera details removed</dd><dd>Or keep everything</dd></div>
+        <div><dt>Name already taken</dt><dd><span class="sr-only">Starts as </span>Keep both</dd><dd>Or replace, or skip</dd></div>
+      </dl>
+      <p class="mt-8 max-w-prose text-quiet">
         Save a set of choices as a recipe, such as "Blog: WebP, 1600&nbsp;px", and switch with one click.
         Right-click a single image to give it its own format or quality.
       </p>
     </section>
 
-    <section id="promises" aria-labelledby="promises-title" class="section">
-      <h2 id="promises-title" class="section-title">Promises it keeps</h2>
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-        <li class="card"><h3>Your images stay on your Mac</h3><p>Prune has no accounts, no analytics and no network code. It works the same with Wi-Fi off.</p></li>
-        <li class="card"><h3>Originals are left alone</h3><p>Prune writes new files and never edits the old ones. Even with "Replace the original" on, camera RAW files are always kept and the result is saved next to them.</p></li>
-        <li class="card"><h3>Never bigger</h3><p>A result is never larger than the original, unless you asked for a different format. If compressing doesn't help, you get an exact copy marked "Already lean".</p></li>
-        <li class="card"><h3>No needless quality loss</h3><p>JPEGs already at or below your chosen quality are repacked without changing a single pixel.</p></li>
-      </ul>
-    </section>
-
-    <section id="formats" aria-labelledby="formats-title" class="section">
+    <section id="formats" data-tab="defaults" aria-labelledby="formats-title" class="section">
       <h2 id="formats-title" class="section-title">Formats</h2>
-      <dl class="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2">
+      <dl class="mt-10 grid gap-x-10 gap-y-7 md:grid-cols-2">
         <div><dt>Reads</dt><dd>JPEG, PNG, WebP, AVIF, HEIC, GIF, TIFF, BMP, PSD and camera RAW files, such as Sony .ARW.</dd></div>
         <div><dt>Writes</dt><dd>JPEG with mozjpeg, PNG with libimagequant and oxipng, WebP with libwebp, AVIF with ravif, and HEIC with macOS.</dd></div>
         <div><dt>RAW, TIFF, BMP and PSD</dt><dd>Become JPEG for photos, or PNG for flat art and transparency, unless you choose a format.</dd></div>
         <div><dt>Animations and multi-page files</dt><dd>Copied as they are, never flattened. HDR photos come out in standard range, with a badge to tell you.</dd></div>
       </dl>
-      <p class="mt-8 max-w-prose text-quiet">
+      <p class="mt-10 max-w-prose text-lg text-quiet">
         One real example: on an M1 Mac, twelve 6000&nbsp;×&nbsp;4000 Sony RAW photos became JPEGs at Balanced quality,
-        588&nbsp;MB down to 3.3&nbsp;MB, in 15 seconds.
+        <strong class="font-semibold text-leaf">588&nbsp;MB down to 3.3&nbsp;MB</strong>, in 15 seconds.
       </p>
     </section>
 
-    <section id="download" aria-labelledby="download-title" class="section">
-      <h2 id="download-title" class="section-title">Download</h2>
-      <div class="mt-8 grid gap-10 lg:grid-cols-2">
+    <section id="download" data-tab="download" aria-labelledby="download-title">
+      <div class="download-band">
+        <div class="strip-meadow" data-meadow="still">
+          <img src="/img/meadow-strip.png" width="426" height="60" alt="" class="meadow-art" loading="lazy" decoding="async">
+        </div>
+        <div class="download-text">
+          <h2 id="download-title" class="section-title">Download</h2>
+          <p class="mt-4 max-w-prose text-lg text-quiet">Prune 0.1.0 needs a Mac with Apple Silicon (M1 or later) and macOS 14 Sonoma or later. It's about 2&nbsp;MB to download.</p>
+          <div class="cta">
+            <a href="https://github.com/codeuncodeco/prune/releases/latest/download/Prune.zip" class="btn-leaf"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" class="size-6"><path d="M5 0h2v1h-2zM5 1h2v1h-2zM5 2h2v1h-2zM5 3h2v1h-2zM2 4h8v1h-8zM3 5h6v1h-6zM4 6h4v1h-4zM5 7h2v1h-2zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM0 11h12v1h-12z"/></svg> Download Prune for Mac</a>
+            <div data-share></div>
+          </div>
+          <p class="small-only mt-4 max-w-prose text-[0.95rem] text-quiet md:hidden">On your phone? Prune runs on a Mac, so open this page there to download it.</p>
+        </div>
+      </div>
+      <div class="mx-auto mt-6 grid max-w-6xl gap-12 px-5 pb-14 sm:px-8 lg:grid-cols-2 [&>*]:min-w-0">
         <div>
-          <p class="max-w-prose text-lg text-quiet">Prune 0.1.0 needs a Mac with Apple Silicon (M1 or later) and macOS 14 Sonoma or later. It's about 5&nbsp;MB.</p>
-          <a href="https://github.com/codeuncodeco/prune/releases/latest/download/Prune.zip" class="btn-leaf mt-6">Download Prune for Mac</a>
-          <h3 class="mt-10 text-xl font-bold">First launch</h3>
+          <h3 class="text-xl font-bold">First launch</h3>
           <p class="mt-2 max-w-prose text-quiet">Prune isn't notarised by Apple yet, so macOS asks before opening it the first time.</p>
-          <ol class="mt-4 list-decimal space-y-2 pl-6 text-quiet marker:text-pollen">
+          <ol class="mt-4 list-decimal space-y-2 pl-6 text-quiet marker:font-semibold marker:text-pollen">
             <li>Unzip the download and drag <strong class="font-semibold text-ink">Prune</strong> into Applications.</li>
             <li>Open Prune. When macOS says it can't check the app, click <strong class="font-semibold text-ink">Done</strong>.</li>
             <li>Open <strong class="font-semibold text-ink">System Settings → Privacy &amp; Security</strong>, scroll down and click <strong class="font-semibold text-ink">Open Anyway</strong> next to the Prune message.</li>
@@ -296,38 +300,39 @@ scripts/build.sh</code></pre>
       </div>
     </section>
 
-    <section id="faq" aria-labelledby="faq-title" class="section">
+    <section id="faq" data-tab="faq" aria-labelledby="faq-title" class="section">
       <h2 id="faq-title" class="section-title">Questions</h2>
-      <div class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
-        <div class="qa">
-          <h3>Does Prune upload my images anywhere?</h3>
+      <div class="faq">
+        <details>
+          <summary>Does Prune upload my images anywhere?</summary>
           <p>No. Every image is read, compressed and saved on your Mac. Prune contains no network code at all, so there is nothing to upload with.</p>
-        </div>
-        <div class="qa">
-          <h3>Is it really free?</h3>
+        </details>
+        <details>
+          <summary>Is it really free?</summary>
           <p>Yes. Prune is free software under the <a class="link" href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL, version 3 or later</a>. You can read, change and share the <a class="link" href="https://github.com/codeuncodeco/prune">source code</a>.</p>
-        </div>
-        <div class="qa">
-          <h3>Will it run on my Mac?</h3>
+        </details>
+        <details>
+          <summary>Will it run on my Mac?</summary>
           <p>It needs Apple Silicon (M1 or later) and macOS 14 Sonoma or later. Intel Macs aren't supported yet.</p>
-        </div>
-        <div class="qa">
-          <h3>What happens to my RAW photos?</h3>
+        </details>
+        <details>
+          <summary>What happens to my RAW photos?</summary>
           <p>They're developed at full resolution and saved as JPEG, or PNG if you prefer. The RAW file is always kept, even when "Replace the original" is on.</p>
-        </div>
-        <div class="qa">
-          <h3>Can I undo?</h3>
+        </details>
+        <details>
+          <summary>Can I undo?</summary>
           <p>Prune doesn't change your originals, so there's nothing to undo. If you chose "Replace the original", the originals are in the Trash, and Finder's <strong class="font-semibold text-ink">Put Back</strong> returns them.</p>
-        </div>
-        <div class="qa">
-          <h3>Why does macOS warn me when I open it?</h3>
+        </details>
+        <details>
+          <summary>Why does macOS warn me when I open it?</summary>
           <p>Prune isn't signed with an Apple Developer ID or notarised yet, so macOS can't vouch for it. The <a class="link" href="#download">first launch steps</a> get you past the warning, or you can build it from source.</p>
-        </div>
+        </details>
       </div>
     </section>
   </main>
 
-  <footer class="mt-16 border-t border-line/70">
+  <footer class="site-footer">
+    <div class="grass" aria-hidden="true"></div>
     <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-[0.95rem] text-quiet sm:px-8 md:flex-row md:items-start md:justify-between">
       <p class="max-w-prose">
         Prune is free software, licensed under the <a class="link" href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3 or later</a>.
@@ -342,6 +347,16 @@ scripts/build.sh</code></pre>
       </nav>
     </div>
   </footer>
+
+  <nav aria-label="Main" class="tabbar md:hidden">
+    <ul>
+      <li><a class="tab" href="#top" data-tab-link="top"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" class="size-6"><path d="M5 0h2v1h-2zM4 1h4v1h-4zM3 2h6v1h-6zM2 3h8v1h-8zM1 4h10v1h-10zM0 5h12v1h-12zM1 6h10v1h-10zM1 7h3v1h-3zM8 7h3v1h-3zM1 8h3v1h-3zM8 8h3v1h-3zM1 9h3v1h-3zM8 9h3v1h-3zM1 10h3v1h-3zM8 10h3v1h-3zM1 11h3v1h-3zM8 11h3v1h-3z"/></svg><span>Home</span></a></li>
+      <li><a class="tab" href="#how" data-tab-link="how"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" class="size-6"><path d="M2 0h1v1h-1zM2 1h3v1h-3zM2 2h5v1h-5zM2 3h7v1h-7zM2 4h9v1h-9zM2 5h10v1h-10zM2 6h10v1h-10zM2 7h9v1h-9zM2 8h7v1h-7zM2 9h5v1h-5zM2 10h3v1h-3zM2 11h1v1h-1z"/></svg><span>How</span></a></li>
+      <li><a class="tab" href="#defaults" data-tab-link="defaults"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" class="size-6"><path d="M8 1h3v1h-3zM0 2h12v1h-12zM8 3h3v1h-3zM1 5h3v1h-3zM0 6h12v1h-12zM1 7h3v1h-3zM5 9h3v1h-3zM0 10h12v1h-12zM5 11h3v1h-3z"/></svg><span>Options</span></a></li>
+      <li><a class="tab" href="#download" data-tab-link="download"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" class="size-6"><path d="M5 0h2v1h-2zM5 1h2v1h-2zM5 2h2v1h-2zM5 3h2v1h-2zM2 4h8v1h-8zM3 5h6v1h-6zM4 6h4v1h-4zM5 7h2v1h-2zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM0 11h12v1h-12z"/></svg><span>Download</span></a></li>
+      <li><a class="tab" href="#faq" data-tab-link="faq"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" class="size-6"><path d="M3 0h6v1h-6zM2 1h8v1h-8zM2 2h2v1h-2zM8 2h2v1h-2zM8 3h2v1h-2zM7 4h3v1h-3zM6 5h3v1h-3zM5 6h3v1h-3zM5 7h2v1h-2zM5 9h2v1h-2zM5 10h2v1h-2z"/></svg><span>FAQ</span></a></li>
+    </ul>
+  </nav>
 
   <p id="status" class="sr-only" role="status" aria-live="polite"></p>
 </body>

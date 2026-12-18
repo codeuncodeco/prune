@@ -1,5 +1,5 @@
 // Regenerates the website's derived files from the pages themselves:
-//   site/img/meadow.png      still meadow shown before JS runs (and without it)
+//   site/img/meadow*.png     still meadows shown before JS runs (and without it)
 //   site/og/<page>.png       1200×630 share images, via headless Chrome
 //   site/sitemap.xml         for search engines
 //   site/sitemap/index.html  the list of pages for people, between the pages:start/end markers
@@ -56,9 +56,13 @@ function png(width, height, rgba) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
 
-// Same size and state as the first frame js/app.js draws in the hero on a wide screen.
-fs.writeFileSync(path.join(site, 'img/meadow.png'), png(186, 140, meadowPixels(186, 140, { time: 0, growth: 0.45, hover: 0, bloom: 5 })));
-console.log('img/meadow.png');
+// Same state as the first frame js/app.js draws, at the sizes the page usually shows:
+// the hero on a laptop-width screen and on a phone, and the grass strip under Download.
+const firstFrame = { time: 0, growth: 0.45, hover: 0, bloom: 5 };
+for (const [name, w, h] of [['meadow-wide', 256, 203], ['meadow-narrow', 130, 94], ['meadow-strip', 426, 60]]) {
+  fs.writeFileSync(path.join(site, `img/${name}.png`), png(w, h, meadowPixels(w, h, firstFrame)));
+  console.log(`img/${name}.png`);
+}
 
 // --- Page inventory ----------------------------------------------------------------------
 

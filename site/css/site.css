@@ -3,7 +3,9 @@
 /* Windows High Contrast and other forced-colour modes: keep real edges on things that
    otherwise rely on background colour, and let system colours through. */
 @media (forced-colors: active) {
-  .btn-leaf, .btn-soft, .card, .table-wrap, .code-block, .meadow-frame, .shot, kbd { border: 1px solid CanvasText; }
+  .btn-leaf, .btn-soft, .code-block, .shot, kbd { border: 1px solid CanvasText; }
+  .tabbar { border-top: 1px solid CanvasText; }
+  .tab[aria-current] span { text-decoration: underline; text-underline-offset: 0.25em; }
   .steps > li::before { border: 1px solid CanvasText; forced-color-adjust: none; }
 }
 
@@ -11,8 +13,10 @@
 @media print {
   html, body { background: #fff !important; color: #000 !important; }
   body * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
-  .skip-link, header nav, [data-meadow], [data-copy], footer nav, .btn-leaf, .btn-soft { display: none !important; }
+  .skip-link, header nav, .tabbar, .small-only, .grass, [data-meadow], [data-copy], [data-share], footer nav, .btn-leaf, .btn-soft { display: none !important; }
+  .has-tabbar { padding-bottom: 0 !important; }
+  .faq details::details-content { content-visibility: visible !important; display: block !important; }
   main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
-  .card, figure, table, pre, .qa, .steps > li { break-inside: avoid; }
+  .promises > li, .settings > div, .faq details, figure, pre, .steps > li { break-inside: avoid; }
   .shot { max-width: 70% !important; border: 1px solid #999 !important; }
 }
