@@ -1,0 +1,64 @@
+# Push a tag like v0.2.0 and this builds Prune on Apple Silicon, runs the
+# checks, and publishes a GitHub release with Prune.zip attached.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest   # Apple Silicon
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+
+      - name: Cache Rust build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock') }}
+
+      - name: Version from tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Tag must look like v1.2.3, got $GITHUB_REF_NAME"; exit 1; }
+          echo "PRUNE_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: scripts/build.sh
+
+      - name: Check
+        run: |
+          (cd engine && cargo test --release --quiet)
+          app/.build/release/PruneChecks
+
+      - name: Package
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent dist/Prune.app dist/Prune.zip
+          (cd dist && shasum -a 256 Prune.zip > Prune.zip.sha256 && cat Prune.zip.sha256)
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<NOTES
+          Download **Prune.zip** below. Needs a Mac with Apple Silicon and macOS 14 Sonoma or later.
+
+          **First launch.** Prune isn't notarised by Apple yet, so macOS asks before opening it the first time:
+          1. Unzip and drag **Prune** into Applications.
+          2. Open Prune. When macOS says it can't check the app, click **Done**.
+          3. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to the Prune message.
+
+          On macOS 14 you can instead Control-click Prune in Applications and choose **Open**.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" dist/Prune.zip dist/Prune.zip.sha256 \
+            --title "Prune $PRUNE_VERSION" --notes-file notes.md --generate-notes --verify-tag

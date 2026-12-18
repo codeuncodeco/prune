@@ -10,6 +10,8 @@ mkdir -p $app/Contents/{MacOS,Resources}
 cp app/.build/release/Prune $app/Contents/MacOS/Prune
 strip -x $app/Contents/MacOS/Prune 2>/dev/null
 cp scripts/Info.plist $app/Contents/Info.plist
+# Releases stamp the version from the git tag (see .github/workflows/release.yml).
+[[ -n $PRUNE_VERSION ]] && plutil -replace CFBundleShortVersionString -string $PRUNE_VERSION $app/Contents/Info.plist
 cp LICENSE $app/Contents/Resources/LICENSE 2>/dev/null || true
 
 work=$(mktemp -d)

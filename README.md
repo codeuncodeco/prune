@@ -6,6 +6,10 @@ Everything happens on your computer. Prune has no accounts, no analytics and no 
 
 ![Eight images are dragged onto Prune's meadow, then "Prune 8 images" is clicked. Each row fills in with its new size, ending at 77% smaller: 26.7 MB to 6.3 MB, saved to ~/Pictures/Prune.](docs/demo/prune.gif)
 
+## Download
+
+Get **Prune.zip** from the [latest release](https://github.com/codeuncodeco/prune/releases/latest). It needs an Apple Silicon Mac on macOS 14 or later. Prune isn't notarised yet, so the first time you open it, macOS asks: click **Done**, then **Open Anyway** in System Settings → Privacy & Security.
+
 ## Use it
 
 Drop images or folders on the window or the Dock icon, press ⌘O, or paste with ⌘V. Then click **Prune**. If you'd rather skip that click, turn on "Start pruning right away" under **More**.
@@ -71,6 +75,16 @@ app/.build/release/prune-cli --help         # same pipeline, no window
 scripts/rehearse.sh "open /some/folder; idle; shot /tmp/after"   # scripted UI
 scripts/demo.sh                             # re-record the demo GIFs and site videos (needs ffmpeg)
 ```
+
+## Release it
+
+Push a version tag and GitHub Actions builds Prune on Apple Silicon, runs the engine tests and PruneChecks, and publishes a release with `Prune.zip` and its SHA-256.
+
+```sh
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+The tag sets the version inside the app. The website names the version in three places in `site/index.html` (search for `0.1.0`); update those by hand.
 
 ## Website
 
